@@ -1,0 +1,83 @@
+{
+  "project_info": {
+    "project_number": "960386196323",
+    "firebase_url": "https://itravels-b3f30-default-rtdb.firebaseio.com",
+    "project_id": "itravels-b3f30",
+    "storage_bucket": "itravels-b3f30.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:960386196323:android:b5e932f53a367bdff56956",
+        "android_client_info": {
+          "package_name": "com.iTravels"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "960386196323-0a6p5rr1a01u6l5si8bl72e97deb1d5a.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD890-pKDhivd3YnTEhILpwIB99tC2_42c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "960386196323-0a6p5rr1a01u6l5si8bl72e97deb1d5a.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "960386196323-67ah2lkpvj6cagugju77fqfurlv3s40v.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.itravels.itravels"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:960386196323:android:41c274dcad821dcaf56956",
+        "android_client_info": {
+          "package_name": "com.itravel.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "960386196323-0a6p5rr1a01u6l5si8bl72e97deb1d5a.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD890-pKDhivd3YnTEhILpwIB99tC2_42c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "960386196323-0a6p5rr1a01u6l5si8bl72e97deb1d5a.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "960386196323-67ah2lkpvj6cagugju77fqfurlv3s40v.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.itravels.itravels"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
