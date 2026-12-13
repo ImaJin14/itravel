@@ -15,26 +15,7 @@ class _iChatState extends State<iChat> {
   final GeminiService _geminiService = GeminiService();
   bool _isLoading = false;
 
-  @override
-  void initState() {
-    super.initState();
-    _initializeGeminiService();
-  }
-
-  Future<void> _initializeGeminiService() async {
-    try {
-      await _geminiService.loadApiKey();
-      print("GeminiService initialized with API key: ${_geminiService.apiKey}");
-    } catch (e) {
-      print("Error initializing GeminiService: $e");
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error initializing GeminiService: $e')),
-      );
-    }
-  }
-
   void _handleSubmitted(String text) async {
-    print("_handleSubmitted called with text: $text");
     _textController.clear();
     ChatMessage userMessage = ChatMessage(
       text: text,
@@ -43,12 +24,11 @@ class _iChatState extends State<iChat> {
     setState(() {
       _messages.insert(0, userMessage);
       _isLoading = true;
-      print("setState called, messages count: ${_messages.length}");
     });
 
     try {
       String response = await _geminiService.generateResponse(text);
-      print("Received response: $response");
+      if (!mounted) return;
       ChatMessage aiMessage = ChatMessage(
         text: response,
         isUser: false,
@@ -56,10 +36,9 @@ class _iChatState extends State<iChat> {
       setState(() {
         _messages.insert(0, aiMessage);
         _isLoading = false;
-        print("setState called again, messages count: ${_messages.length}");
       });
     } catch (e) {
-      print('Error in _handleSubmitted: $e');
+      if (!mounted) return;
       ChatMessage errorMessage = ChatMessage(
         text: "Sorry, I couldn't process that. Error: $e",
         isUser: false,
@@ -76,7 +55,6 @@ class _iChatState extends State<iChat> {
 
   @override
   Widget build(BuildContext context) {
-    print("Building iChat. Messages count: ${_messages.length}");
     return Scaffold(
       appBar: AppBar(
         title: const Text('iChat'),
@@ -96,7 +74,6 @@ class _iChatState extends State<iChat> {
               padding: const EdgeInsets.all(8.0),
               reverse: true,
               itemBuilder: (_, int index) {
-                print("Building ListView item at index $index");
                 return _messages[index];
               },
               itemCount: _messages.length,
@@ -114,7 +91,6 @@ class _iChatState extends State<iChat> {
           ),
           ElevatedButton(
             onPressed: () {
-              print("Test button pressed");
               _handleSubmitted("Test message");
             },
             child: Text("Add Test Message"),
@@ -125,7 +101,6 @@ class _iChatState extends State<iChat> {
   }
 
   Widget _buildTextComposer() {
-    print("Building text composer");
     return IconTheme(
       data: IconThemeData(color: Theme.of(context).colorScheme.secondary),
       child: Container(
@@ -136,7 +111,6 @@ class _iChatState extends State<iChat> {
               child: TextField(
                 controller: _textController,
                 onSubmitted: (text) {
-                  print("TextField submitted: $text");
                   _handleSubmitted(text);
                 },
                 decoration: const InputDecoration.collapsed(hintText: 'Send a message'),
@@ -147,7 +121,6 @@ class _iChatState extends State<iChat> {
               child: IconButton(
                 icon: const Icon(Icons.send),
                 onPressed: () {
-                  print("Send button pressed");
                   _handleSubmitted(_textController.text);
                 },
               ),
@@ -192,4 +165,4 @@ class ChatMessage extends StatelessWidget {
       ),
     );
   }
-}
+}
