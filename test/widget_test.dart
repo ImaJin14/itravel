@@ -1,30 +1,24 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:itravel/main.dart';
+import 'package:itravel/gemini_service.dart';
+import 'package:itravel/screens/book/bookscreen.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Booking screen renders the trip form', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: BookingScreen()));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Booking'), findsOneWidget);
+    expect(find.text("Let's start your trip"), findsOneWidget);
+    expect(find.text('One-way'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('GeminiService uses a current model and needs a key at build time', () async {
+    final service = GeminiService();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(GeminiService.model, 'gemini-2.5-flash');
+    // Tests run without --dart-define, so no key is compiled in.
+    expect(service.isConfigured, isFalse);
+    expect(() => service.generateResponse('hello'), throwsStateError);
   });
 }
